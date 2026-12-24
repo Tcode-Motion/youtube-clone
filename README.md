@@ -22,9 +22,9 @@
 
 <div align="center">
 
-[![Star](https://img.shields.io/github/stars/Tcode-Motion/orchids-youtube-clone-project?style=for-the-badge&color=yellow)](https://github.com/Tcode-Motion/orchids-youtube-clone-project/stargazers)
-[![Forks](https://img.shields.io/github/forks/Tcode-Motion/orchids-youtube-clone-project?style=for-the-badge&color=blue)](https://github.com/Tcode-Motion/orchids-youtube-clone-project/forks)
-[![Commits](https://img.shields.io/github/commit-activity/t/Tcode-Motion/orchids-youtube-clone-project?style=for-the-badge&color=FF0000&label=Commits)](https://github.com/Tcode-Motion/orchids-youtube-clone-project/commits)
+[![Star](https://img.shields.io/github/stars/Tcode-Motion/youtube-clone?style=for-the-badge&color=yellow)](https://github.com/Tcode-Motion/youtube-clone/stargazers)
+[![Forks](https://img.shields.io/github/forks/Tcode-Motion/youtube-clone?style=for-the-badge&color=blue)](https://github.com/Tcode-Motion/youtube-clone/forks)
+[![Commits](https://img.shields.io/github/commit-activity/t/Tcode-Motion/youtube-clone?style=for-the-badge&color=FF0000&label=Commits)](https://github.com/Tcode-Motion/youtube-clone/commits)
 
 </div>
 
@@ -46,7 +46,7 @@
 
 ## ▶️ About
 
-A **pixel-perfect YouTube UI clone** built from scratch using **Next.js 15** and **TypeScript**. This project replicates the full YouTube experience — homepage layout, video cards, sidebar, navbar, search bar, and responsive design — all without using the real YouTube API.
+A **YouTube UI clone** built with **Next.js 15** and **TypeScript**: homepage layout, video cards, sidebar, navbar, search, channel, library, history and account pages, with a responsive dark design. Live data comes from the YouTube Data API v3 and Supabase, so you need your own API keys to run it (see Getting Started).
 
 > 🎯 *The goal: clone one of the world's most complex UI systems — and make it indistinguishable from the real thing.*
 
@@ -81,48 +81,54 @@ A **pixel-perfect YouTube UI clone** built from scratch using **Next.js 15** and
 
 | Layer | Technology |
 |:---|:---:|
-| **Framework** | Next.js 15 (App Router) |
-| **Language** | TypeScript + JavaScript |
-| **Styling** | CSS3 — custom YouTube design system |
+| **Framework** | Next.js 15.3 (App Router) + React 19 |
+| **Language** | TypeScript |
+| **Styling** | Tailwind CSS 4 |
+| **Data** | YouTube Data API v3 + Supabase |
 | **Font** | Geist by Vercel (auto-optimized) |
 | **AI Builder** | Orchids AI |
-| **Package Manager** | Bun |
+| **Package Manager** | Bun (npm also works) |
 
 ---
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js 18+ or Bun
+- Node.js 20+ or Bun
+- A YouTube Data API v3 key from Google Cloud Console
+- A Supabase project (URL and anon key)
 
 ### Installation
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/Tcode-Motion/orchids-youtube-clone-project.git
+git clone https://github.com/Tcode-Motion/youtube-clone.git
 
 # 2. Navigate into the project
-cd orchids-youtube-clone-project
+cd youtube-clone
 
 # 3. Install dependencies
-npm install
-# or
 bun install
+# or
+npm install
+
+# 4. Set up environment variables
+cp .env.example .env.local
+# then fill in your own keys in .env.local
 ```
+
+Never commit .env.local or paste real keys into .env.example.
+.env.example holds placeholders only.
 
 ### Run Development Server
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
 bun dev
+# or
+npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser 🎉
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ### Build for Production
 
@@ -130,25 +136,31 @@ Open [http://localhost:3000](http://localhost:3000) in your browser 🎉
 npm run build
 npm run start
 ```
-
 ---
 
 ## 📁 Project Structure
 
+```text
+youtube-clone/
+|-- src/
+|   |-- app/              # Next.js App Router pages (account, auth,
+|   |                     # channel, feed, history, library, studio)
+|   |-- components/       # UI components
+|   |-- hooks/            # React hooks
+|   |-- lib/              # Helpers and clients
+|   |-- visual-edits/     # Orchids visual edit support
+|   `-- middleware.ts     # Request middleware
+|-- public/               # Static assets
+|-- .orchids/             # Orchids AI integration config
+|-- .env.example          # Placeholder env vars, copy to .env.local
+|-- components.json       # Component registry
+|-- eslint.config.mjs     # ESLint config
+|-- next.config.ts        # Next.js configuration
+|-- postcss.config.mjs    # Tailwind CSS 4 via PostCSS
+|-- package.json
+|-- tsconfig.json         # TypeScript config
+`-- README.md
 ```
-orchids-youtube-clone-project/
-├── .orchids/             # Orchids AI integration config
-├── src/
-│   └── app/              # Next.js App Router pages
-│       └── page.tsx      # Main entry — edit to modify homepage
-├── public/               # Static assets
-├── components.json       # Component registry
-├── next.config.ts        # Next.js configuration
-├── tailwind.config.ts    # Styling config
-├── tsconfig.json         # TypeScript config
-└── README.md
-```
-
 ---
 
 ## 🤖 Built with Orchids AI
